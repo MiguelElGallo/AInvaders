@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080720">
+  <meta name="description" content="Defend the rooftop as a suited consultant in a free 8-bit arcade shooter. Dodge incoming fire and take down waves of AI logos.">
+  <title>AInvaders</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" href="assets/press-start.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="arcade.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body data-mode="title">
+  <main aria-label="AInvaders arcade game">
+    <h1 class="sr">AInvaders</h1>
+    <div id="field">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="action" aria-label="A suited consultant defends a city rooftop from 14 AI logos. Clear each wave and dodge red shots."></canvas>
+      <header>
+        <div class="stat">Score <strong id="score">000000</strong></div>
+        <div class="stat wave">Wave <strong id="wave">01</strong></div>
+        <span id="combo" hidden></span>
+        <div id="lives" role="img" aria-label="3 lives">
+          <i></i><i></i><i></i>
+        </div>
+        <button id="pause" class="icon" aria-label="Pause game" title="Pause (P)" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
+        </button>
+        <button id="sound" class="icon" aria-label="Mute" title="Mute (M)">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M1 6h3V5h1V4h1V3h1V2h2v14H7v-1H6v-1H5v-1H4v-1H1Z"/>
+            <path class="loud" d="M10 6h2v1h1v4h-1v1h-2v-2h1V8h-1zm3-3h2v2h1v2h1v4h-1v2h-1v2h-2v-2h1v-2h1V7h-1V5h-1z"/>
+            <path class="mute" d="M11 6h2v2h2V6h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V8h-2z"/>
+          </svg>
+        </button>
+        <button id="full" class="icon" aria-label="Enter fullscreen" title="Enter fullscreen (F)" hidden>
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path class="expand" d="M1 1h6v2H3v4H1zm10 0h6v6h-2V3h-4zM1 11h2v4h4v2H1zm14 0h2v6h-6v-2h4z"/>
+            <path class="shrink" d="M5 1h2v6H1V5h4zm6 0h2v4h4v2h-6zM1 11h6v6H5v-4H1zm10 0h6v2h-4v4h-2z"/>
+          </svg>
+        </button>
+      </header>
+      <section id="menu" aria-label="Game menu">
+        <h2 id="message" hidden></h2>
+        <p id="result" hidden></p>
+        <button id="play" disabled>
+          <svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0h2v1h1v1h2v1h1v1h2v2H6v1H5v1H3v1H2v1H0Z"/></svg>
+          <span>Start game</span>
+        </button>
+        <div class="keys">
+          <span><kbd aria-label="Left arrow"><svg viewBox="0 0 12 12"><path d="M4 1h2v2H4v2h7v2H4v2h2v2H4V9H2V7H0V5h2V3h2z"/></svg></kbd>
+          <kbd aria-label="Right arrow"><svg viewBox="0 0 12 12"><path d="M8 1H6v2h2v2H1v2h7v2H6v2h2V9h2V7h2V5h-2V3H8z"/></svg></kbd> Move</span>
+          <span><kbd>Space</kbd> Shoot</span>
+          <span><kbd>P</kbd> Pause</span>
+        </div>
+        <div class="touch-tip">Hold fire to shoot</div>
+      </section>
+      <p class="sr" id="status" role="status"></p>
+      <noscript>Enable JavaScript to play AInvaders.</noscript>
+    </div>
+    <div id="pad" aria-label="Touch controls">
+      <button data-control="left" aria-label="Move left"><svg viewBox="0 0 12 12"><path d="M5 1h2v2H5v2h7v2H5v2h2v2H5V9H3V7H1V5h2V3h2z"/></svg></button>
+      <button data-control="right" aria-label="Move right"><svg viewBox="0 0 12 12"><path d="M7 1H5v2h2v2H0v2h7v2H5v2h2V9h2V7h2V5H9V3H7z"/></svg></button>
+      <button data-control="fire">Fire</button>
+    </div>
+  </main>
+</body>
+</html>
