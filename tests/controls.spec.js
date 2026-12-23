@@ -158,6 +158,7 @@ test('keyboard play clears the first wave and carries points forward', async ({ 
   }
   await page.keyboard.up('Space');
   await expect(page.locator('#wave')).toHaveText('02');
+  await expect(page.locator('#status')).toHaveText('Wave 2, 21 enemies');
   expect(Number(await page.locator('#score').textContent())).toBeGreaterThanOrEqual(1400);
   await expect(page.locator('body')).toHaveAttribute('data-mode', 'playing');
 });

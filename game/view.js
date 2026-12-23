@@ -1,7 +1,7 @@
 import { drawBot, drawShot, makeTitle, paintTitle, tint } from './art.js';
 import { drawConsultant } from './consultant.js';
 import { paintSky, skyMotion } from './skyline.js';
-import { enemySize } from './simulation.js';
+import { fleetSize } from './simulation.js';
 
 const sky = document.querySelector('#sky');
 const canvas = document.querySelector('#action');
@@ -117,7 +117,7 @@ export function paint(game, mode, marks, delta) {
       for (let i = 0; i < 4; i++) ctx.fillRect(edge, 732 - i * 11, 5, 6);
     }
   }
-  const size = enemySize(game.width);
+  const { size } = game.formation;
   for (const e of game.enemies) drawBot(ctx, marks, e.id, e.x, e.y, size, t, e.warning, true);
   for (const shot of game.shots) {
     if (shot.y > 95) drawShot(ctx, shot);
@@ -140,6 +140,10 @@ export function paint(game, mode, marks, delta) {
     ctx.font = Math.min(40, game.width / 13) + 'px Arcade, monospace';
     ctx.fillStyle = '#48ffc1';
     ctx.fillText('WAVE CLEAR', game.width / 2, 365);
+    ctx.font = Math.min(18, game.width / 24) + 'px Arcade, monospace';
+    ctx.fillStyle = '#f5f4ff';
+    const next = game.wave + 1;
+    ctx.fillText(`WAVE ${next}  ·  ${fleetSize(next)} BOTS`, game.width / 2, 418);
   }
   ctx.restore();
   if (mode === 'paused' || mode === 'over') {

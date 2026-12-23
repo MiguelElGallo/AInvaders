@@ -171,7 +171,7 @@ function tick() {
   for (const event of step(game, input)) {
     animate(event);
     playSound(event.type);
-    if (event.type === 'wave') $('#status').textContent = 'Wave ' + game.wave;
+    if (event.type === 'wave') $('#status').textContent = `Wave ${game.wave}, ${game.enemies.length} enemies`;
     if (event.type === 'hit') $('#status').textContent = game.lives + ' lives left';
     if (event.type === 'over') setMode('over');
   }
