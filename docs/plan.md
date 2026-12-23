@@ -1,6 +1,6 @@
 # AInvaders • version one plan
 
-Build a self-contained, original browser arcade shooter in the public MiguelElGallo/AInvaders repository. A consultant with a briefcase takes the last train to work and ends up defending the city from AI. Launch straight into an animated arcade title screen, ready to play with one action. No account, install or saved record.
+Build a self-contained, original browser arcade shooter in the public MiguelElGallo/AInvaders repository. A consultant with a briefcase defends the city from AI. Launch straight into an animated arcade title screen, ready to play with one action. No account, install or saved record.
 
 ## Technology decision
 
