@@ -19,7 +19,20 @@ One consultant. Three lives. Fourteen AI logos coming for the rooftop. Keep your
 
 A red glow warns you when a shot is coming. Some enemies aim at your position when the warning starts, so keep moving. Getting hit or letting the fleet reach you costs a life. A blue shield gives you a moment to recover.
 
-Each hit on an enemy earns 100 points. Destroy the next one within 1.5 seconds to increase the multiplier, up to 5×. Clear all fourteen to start the next wave. You keep your points across waves. Restarting or reloading resets them. Version one has no saved high scores.
+Each hit on an enemy earns 100 points. Destroy the next one within 1.5 seconds to increase the multiplier, up to 5×. Clear the entire formation to start the next wave. You keep your points across waves. Restarting or reloading resets them. Version one has no saved high scores.
+
+## How waves get harder
+
+| Wave | Enemies | Wide screen | Narrow screen |
+| --- | ---: | ---: | ---: |
+| 1 | 14 | 2 rows | 3 rows |
+| 2 | 21 | 3 rows | 5 rows |
+| 3 | 28 | 4 rows | 6 rows |
+| 4 and up | 35 | 5 rows | 7 rows |
+
+From wave three, watch for two red warnings at once. The second robot fires straight down and can block your escape. Paired attacks become more frequent in wave five. Movement, descent and enemy fire keep speeding up through wave 13. After that, the game continues at maximum difficulty.
+
+See wave four on a [wide screen](docs/wave-4.png) or a [phone in portrait](docs/wave-4-portrait.png).
 
 ## The fleet
 
