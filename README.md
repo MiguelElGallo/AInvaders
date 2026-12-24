@@ -17,6 +17,8 @@ One consultant. Three lives. Fourteen AI logos coming for the rooftop. Keep your
 | Sound | M | Tap the speaker |
 | Fullscreen, where available | F | Tap the expand icon |
 
+Press **Start game** or Enter to hear the [original 8-bit soundtrack](game/assets/audio/rooftop.mp3). The title screen stays quiet until you play. The speaker button or M mutes both the music and the sound effects. Pausing stops the music and resuming picks up where you left off.
+
 A red glow warns you when a shot is coming. Some enemies aim at your position when the warning starts, so keep moving. Getting hit or letting the fleet reach you costs a life. A blue shield gives you a moment to recover.
 
 Each hit on an enemy earns 100 points. Destroy the next one within 1.5 seconds to increase the multiplier, up to 5×. Clear the entire formation to start the next wave. You keep your points across waves. Restarting or reloading resets them. Version one has no saved high scores.

@@ -91,7 +91,6 @@ function label(button, text, shortcut) {
 play.onclick = start;
 pause.onclick = stop;
 sound.onclick = () => {
-  enableSound();
   const muted = toggleMute();
   sound.classList.toggle('muted', muted);
   label(sound, muted ? 'Unmute' : 'Mute', 'M');
@@ -117,6 +116,7 @@ window.addEventListener('keydown', (event) => {
   if (code in bindings) {
     event.preventDefault();
     if (mode === 'playing' && !event.repeat) {
+      enableSound();
       keys.add(code);
       taps.add(bindings[code]);
     }
@@ -142,6 +142,7 @@ for (const button of controls) {
   button.onpointerdown = (event) => {
     if (mode !== 'playing') return;
     event.preventDefault();
+    enableSound();
     button.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, button.dataset.control);
     taps.add(button.dataset.control);
@@ -168,9 +169,11 @@ function tick() {
   for (const code of keys) input[bindings[code]] = true;
   for (const control of pointers.values()) input[control] = true;
   const prev = game.combo;
-  for (const event of step(game, input)) {
+  const events = step(game, input);
+  for (const event of events) {
     animate(event);
-    playSound(event.type);
+    // Simultaneous shots share one cue so a volley stays at the same volume.
+    if (events.find((other) => other.type === event.type) === event) playSound(event.type);
     if (event.type === 'wave') $('#status').textContent = `Wave ${game.wave}, ${game.enemies.length} enemies`;
     if (event.type === 'hit') $('#status').textContent = game.lives + ' lives left';
     if (event.type === 'over') setMode('over');
